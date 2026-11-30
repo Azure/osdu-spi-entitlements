@@ -56,7 +56,7 @@
     <!-- Jackson 3 (Spring Boot 4 default, used by the application) and patched Jackson 2 (still pulled in
          by swagger-core and core-plus-common-lib), pinned via jackson-bom import precedence. -->
     <jackson2.version>2.21.8</jackson2.version>
-    <jackson3.version>3.1.8</jackson3.version>
+    <jackson3.version>3.1.9</jackson3.version>
     <!-- Guava CVE-2026-102554 fixed in 33.7.2-jre -->
     <guava.version>33.7.2-jre</guava.version>
     <!-- Logback CVE-2026-104721 (SiftingAppender) fixed in 1.6.5; Spring Boot 4.0.9 still manages 1.5.x -->
