@@ -1,5 +1,41 @@
 # Changelog
 
+## [2.0.0](https://github.com/Azure/osdu-spi-entitlements/compare/v1.2.2...v2.0.0) (2026-12-01)
+
+
+### 🐛 Bug Fixes
+
+* Sync upstream changes from 10ad0627 ([e9b3899](https://github.com/Azure/osdu-spi-entitlements/commit/e9b3899d7eeefd35901c264dfdf0ed67cb714b7a))
+
+
+### 📚 Documentation
+
+* Note 2.0.0 version alignment in README ([f251d8a](https://github.com/Azure/osdu-spi-entitlements/commit/f251d8a3cbbf13c81c8eeb776af330a78e445066))
+* Note 2.0.0 version alignment in README ([a5709ea](https://github.com/Azure/osdu-spi-entitlements/commit/a5709ea9d0b67046c8d6d60b82b165ea9933d626))
+
+
+### 🔧 Miscellaneous
+
+* **deps:** Bump io.netty:netty-all ([58cfe27](https://github.com/Azure/osdu-spi-entitlements/commit/58cfe2720b4ee32a68dccccce5ccb6476023a437))
+* **deps:** Bump io.netty:netty-all ([39821c4](https://github.com/Azure/osdu-spi-entitlements/commit/39821c4b05f85b459e431dc9aa385429b138fc3f))
+* **deps:** Bump io.netty:netty-all from 4.1.139.Final to 4.1.140.Final in /testing/entitlements-v2-test-azure ([14fb080](https://github.com/Azure/osdu-spi-entitlements/commit/14fb080ca54d1ff10309fcf40180932269df453b))
+* **deps:** Bump io.netty:netty-all from 4.1.140.Final to 4.1.141.Final in /testing/entitlements-v2-test-azure ([c64e531](https://github.com/Azure/osdu-spi-entitlements/commit/c64e5313c77ac1008081e962b2a9362d1d128e97))
+* **deps:** Bump jackson.version from 2.21.8 to 2.21.9 in /testing/entitlements-v2-test-azure ([f11cf1e](https://github.com/Azure/osdu-spi-entitlements/commit/f11cf1e8a8a3b8ed2b5488f1385b8be9b7fc34a5))
+* **deps:** Bump jackson.version in /testing/entitlements-v2-test-azure ([b8c59bb](https://github.com/Azure/osdu-spi-entitlements/commit/b8c59bb8378712c5f4f55219ef3d4395c540fbae))
+* Generate filtered upstream tree ([cf84faa](https://github.com/Azure/osdu-spi-entitlements/commit/cf84faa54300a0818c25f564941edccd810a070d))
+* **notice:** Refresh NOTICE from Component Governance ([3039056](https://github.com/Azure/osdu-spi-entitlements/commit/30390560992ee488c8e048e9c75b3ee98b678416))
+* **notice:** Refresh NOTICE from Component Governance ([0285a30](https://github.com/Azure/osdu-spi-entitlements/commit/0285a30e2b53857f9c0fd981e22d8bf6f43fe2d7))
+* Sync template updates ([4d71bd2](https://github.com/Azure/osdu-spi-entitlements/commit/4d71bd2036c6ea37b99a65f9e8217b440dcd820e))
+* Sync template updates ([3fa206b](https://github.com/Azure/osdu-spi-entitlements/commit/3fa206b086119e6fab137450e0ce004241cd8cf7))
+* Sync template updates ([3bfd19d](https://github.com/Azure/osdu-spi-entitlements/commit/3bfd19d0a1f48dcc4d9c22b3976b899b1af374da))
+* Sync template updates ([557f94c](https://github.com/Azure/osdu-spi-entitlements/commit/557f94c6ac0f4b2f660694554850360081471746))
+* Sync template updates ([ecd99ca](https://github.com/Azure/osdu-spi-entitlements/commit/ecd99ca0107f00836881aa3de5e06a5c565b8f7a))
+* **template-sync:** Sync template updates (updated 2026-11-23) ([94dbe88](https://github.com/Azure/osdu-spi-entitlements/commit/94dbe8827aff89431fb15483d43960cd95c1e565))
+* **template-sync:** Sync template updates (updated 2026-11-30) ([359eb2d](https://github.com/Azure/osdu-spi-entitlements/commit/359eb2de18d9171793490e0c893c094db7ef3af4))
+* **template-sync:** Sync template updates 2026-11-16 ([190d70b](https://github.com/Azure/osdu-spi-entitlements/commit/190d70b506b935eab84639fe0495abb0717d84aa))
+* **template-sync:** Sync template updates 2026-11-25 ([f08581b](https://github.com/Azure/osdu-spi-entitlements/commit/f08581b0161c709a760e99e7a835f183e3e927d5))
+* **template-sync:** Sync template updates 2026-11-27 ([118e12b](https://github.com/Azure/osdu-spi-entitlements/commit/118e12b8b87c1788fa3d99935110230474dd5f08))
+
 ## [1.2.2](https://github.com/Azure/osdu-spi-entitlements/compare/v1.2.1...v1.2.2) (2026-11-09)
 
 
