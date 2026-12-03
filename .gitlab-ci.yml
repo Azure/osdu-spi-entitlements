@@ -1,5 +1,6 @@
 variables:
   CORE_BUILD_SUBDIR: entitlements-v2-core
+  SONAR_QUALITY_GATE: "required"
 
   # Full Docker Hub tag after "maven:" (Java 25 compile/test).
   # Keep in sync with SERVICE_JAVA_VERSION (plugin-download jobs).
