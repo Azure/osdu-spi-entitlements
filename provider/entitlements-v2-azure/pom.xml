@@ -36,7 +36,7 @@
     <!-- Overrides the root's lettuce.version, which its explicit lettuce-core entry reads -->
     <lettuce.version>7.9.0.RELEASE</lettuce.version>
     <slf4j.version>2.0.20</slf4j.version>
-    <gremlin.version>3.8.2</gremlin.version>
+    <gremlin.version>3.8.3</gremlin.version>
     <java-jwt.version>4.5.2</java-jwt.version>
     <commons-configuration2.version>2.15.1</commons-configuration2.version>
     <!-- Test Versions -->
