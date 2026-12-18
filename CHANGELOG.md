@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.1](https://github.com/Azure/osdu-spi-entitlements/compare/v2.0.0...v2.0.1) (2026-12-18)
+
+
+### 🔧 Miscellaneous
+
+* Sync template updates ([bf1429e](https://github.com/Azure/osdu-spi-entitlements/commit/bf1429ec93646fbdef8d8438fc37be9c494e6cb3))
+* Sync template updates ([735aad7](https://github.com/Azure/osdu-spi-entitlements/commit/735aad70017c97d91dabb456edd744c146473faf))
+* **template-sync:** Sync template updates (updated 2026-12-12) ([a838741](https://github.com/Azure/osdu-spi-entitlements/commit/a838741204d9adcfb940a958d0f018e64b1c6d97))
+* **template-sync:** Sync template updates (updated 2026-12-18) ([a804d09](https://github.com/Azure/osdu-spi-entitlements/commit/a804d0968868ca445a345ca2714e9d09d85a2b84))
+
 ## [2.0.0](https://github.com/Azure/osdu-spi-entitlements/compare/v1.2.2...v2.0.0) (2026-12-01)
 
 
