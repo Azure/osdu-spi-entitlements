@@ -1,5 +1,37 @@
 # Changelog
 
+## [2.1.0](https://github.com/Azure/osdu-spi-entitlements/compare/v2.0.0...v2.1.0) (2026-12-22)
+
+
+### ✨ Features
+
+* Sync upstream changes from 4b49d933 ([36e4189](https://github.com/Azure/osdu-spi-entitlements/commit/36e41890de27e111efc6d3d3af547057b87be2b7))
+
+
+### 🔧 Miscellaneous
+
+* Generate filtered upstream tree ([aa00010](https://github.com/Azure/osdu-spi-entitlements/commit/aa0001065623b21d754809cd8dce3828409f7dbd))
+* **notice:** Refresh NOTICE from Component Governance ([414b5e5](https://github.com/Azure/osdu-spi-entitlements/commit/414b5e5cf1176bfb837614b4e062c36d48beb6ed))
+* **notice:** Refresh NOTICE from Component Governance ([4915837](https://github.com/Azure/osdu-spi-entitlements/commit/4915837d810355521d342d17fed96479fd305e8c))
+* Sync template updates ([b75799a](https://github.com/Azure/osdu-spi-entitlements/commit/b75799a3271219797fa07e1a8422ffae89eee82d))
+* Sync template updates ([bf1429e](https://github.com/Azure/osdu-spi-entitlements/commit/bf1429ec93646fbdef8d8438fc37be9c494e6cb3))
+* Sync template updates ([735aad7](https://github.com/Azure/osdu-spi-entitlements/commit/735aad70017c97d91dabb456edd744c146473faf))
+* **template-sync:** Sync template updates (updated 2026-12-12) ([a838741](https://github.com/Azure/osdu-spi-entitlements/commit/a838741204d9adcfb940a958d0f018e64b1c6d97))
+* **template-sync:** Sync template updates (updated 2026-12-18) ([a804d09](https://github.com/Azure/osdu-spi-entitlements/commit/a804d0968868ca445a345ca2714e9d09d85a2b84))
+* **template-sync:** Sync template updates (updated 2026-12-20) ([809f2d8](https://github.com/Azure/osdu-spi-entitlements/commit/809f2d869dcfa45878d8687f847500ed082d5e29))
+
+
+### 🧪 Tests
+
+* Raise Sonar new-code coverage above quality gate ([26287ef](https://github.com/Azure/osdu-spi-entitlements/commit/26287efca94b5b4259da15b273be873045e7f450))
+* Raise Sonar new-code coverage above quality gate ([48cf77f](https://github.com/Azure/osdu-spi-entitlements/commit/48cf77f08f63c5f98b26a30356aabb897314dfab))
+
+
+### ⚙️ Continuous Integration
+
+* **sonar:** Enforce SonarCloud quality gate on merge requests ([4b49d93](https://github.com/Azure/osdu-spi-entitlements/commit/4b49d933bdbb3415bb65a605b1200f11c25b4baa))
+* **sonar:** Enforce SonarCloud quality gate on merge requests ([03058c9](https://github.com/Azure/osdu-spi-entitlements/commit/03058c945763bbee3954dcd797c5e0f174f92099))
+
 ## [2.0.0](https://github.com/Azure/osdu-spi-entitlements/compare/v1.2.2...v2.0.0) (2026-12-01)
 
 
