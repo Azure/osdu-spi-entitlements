@@ -40,6 +40,17 @@ public class ApiInputValidationTest {
     }
 
     @Test
+    public void shouldThrowErrorWhenEmailIsNull() {
+        try {
+            ApiInputValidation.validateEmail(null);
+            Assert.fail();
+        } catch (AppException e) {
+            Assert.assertEquals("Invalid email provided", e.getError().getMessage());
+            Assert.assertEquals(400, e.getError().getCode());
+        }
+    }
+
+    @Test
     public void shouldValidateEmailSuccessfully() {
         try {
             ApiInputValidation.validateEmail("data.viewers@common.contoso.com");
@@ -64,6 +75,17 @@ public class ApiInputValidationTest {
     public void shouldRejectNegativeCursor() {
         try {
             ApiInputValidation.parseNonNegativeCursorOffset("-58800");
+            Assert.fail();
+        } catch (AppException e) {
+            Assert.assertEquals("Malformed cursor, must be integer value", e.getError().getMessage());
+            Assert.assertEquals(400, e.getError().getCode());
+        }
+    }
+
+    @Test
+    public void shouldRejectDigitOnlyCursorBeyondIntegerRange() {
+        try {
+            ApiInputValidation.parseNonNegativeCursorOffset("2147483648");
             Assert.fail();
         } catch (AppException e) {
             Assert.assertEquals("Malformed cursor, must be integer value", e.getError().getMessage());
