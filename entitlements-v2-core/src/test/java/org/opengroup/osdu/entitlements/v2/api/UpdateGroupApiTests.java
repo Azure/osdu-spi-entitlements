@@ -6,7 +6,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.opengroup.osdu.core.common.logging.JaxRsDpsLog;
+import org.opengroup.osdu.core.common.model.http.AppException;
 import org.opengroup.osdu.core.common.model.http.DpsHeaders;
+import org.opengroup.osdu.core.common.model.http.RequestInfo;
 import org.opengroup.osdu.core.common.model.tenant.TenantInfo;
 import org.opengroup.osdu.core.common.provider.interfaces.ITenantFactory;
 import org.opengroup.osdu.entitlements.v2.auth.AuthorizationService;
@@ -14,6 +16,8 @@ import org.opengroup.osdu.entitlements.v2.model.updategroup.UpdateGroupOperation
 import org.opengroup.osdu.entitlements.v2.model.updategroup.UpdateGroupResponseDto;
 import org.opengroup.osdu.entitlements.v2.model.updategroup.UpdateGroupServiceDto;
 import org.opengroup.osdu.entitlements.v2.service.UpdateGroupService;
+import org.opengroup.osdu.entitlements.v2.util.RequestInfoUtilService;
+import org.opengroup.osdu.entitlements.v2.validation.PartitionHeaderValidationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -28,17 +32,25 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @RunWith(SpringRunner.class)
 @WebMvcTest(controllers = UpdateGroupApi.class)
 @ComponentScan("org.opengroup.osdu.entitlements.v2")
 public class UpdateGroupApiTests {
+
+    private static final String INVALID_OPERATION_COUNT_MESSAGE =
+            "Invalid number of operation provided, only rename and appIds update are allowed.";
 
     @Autowired
     private MockMvc mockMvc;
@@ -149,6 +161,50 @@ public class UpdateGroupApiTests {
         assertThat(captor.getValue().getExistingGroupEmail()).isEqualTo("users.common.test@common.contoso.com");
         assertThat(captor.getValue().getRenameOperation().getValue().get(0)).isEqualTo("users.TEST");
         assertThat(captor.getValue().getPartitionId()).isEqualTo("common");
+    }
+
+    @Test
+    public void shouldThrowBadRequestWhenOperationListIsEmpty() throws Exception {
+        String groupEmail = "users.common.test@common.contoso.com";
+        performRequestRaw("[]", groupEmail)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(INVALID_OPERATION_COUNT_MESSAGE));
+        verifyNoInteractions(service);
+    }
+
+    // Bean validation rejects these bodies before the controller runs, so the controller's own
+    // request-body guard is exercised by invoking it directly.
+    @Test
+    public void shouldRejectNullRequestBodyWhenInvokedDirectly() {
+        AppException exception = assertThrows(AppException.class,
+                () -> directlyInvokedApi().updateGroup("users.common.test@common.contoso.com", null));
+
+        assertEquals(400, exception.getError().getCode());
+        assertEquals(INVALID_OPERATION_COUNT_MESSAGE, exception.getError().getMessage());
+        verifyNoInteractions(service);
+    }
+
+    @Test
+    public void shouldRejectIncompleteOperationsWhenInvokedDirectly() {
+        List<UpdateGroupOperation> nullOperation = new ArrayList<>();
+        nullOperation.add(null);
+        List<UpdateGroupOperation> missingPath = List.of(UpdateGroupOperation.builder()
+                .operation("replace").value(List.of("users.test")).build());
+        List<UpdateGroupOperation> missingValue = List.of(UpdateGroupOperation.builder()
+                .operation("replace").path("/name").build());
+
+        for (List<UpdateGroupOperation> request : List.of(nullOperation, missingPath, missingValue)) {
+            AppException exception = assertThrows(AppException.class,
+                    () -> directlyInvokedApi().updateGroup("users.common.test@common.contoso.com", request));
+            assertEquals(400, exception.getError().getCode());
+            assertEquals("Invalid update group operation provided.", exception.getError().getMessage());
+        }
+        verifyNoInteractions(service);
+    }
+
+    private UpdateGroupApi directlyInvokedApi() {
+        return new UpdateGroupApi(mock(RequestInfo.class), service,
+                mock(PartitionHeaderValidationService.class), mock(RequestInfoUtilService.class));
     }
 
     private ResultActions performRequest(List<UpdateGroupOperation> updateGroupRequest, String groupEmail) throws Exception {
